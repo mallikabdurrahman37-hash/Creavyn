@@ -60,6 +60,9 @@
 <div class="intro" id="intro" aria-hidden="true"><div class="intro-inner"><div class="intro-mark"></div><div class="intro-line"></div><p class="intro-tag">CREATE • DESIGN • DEVELOP</p></div></div>
 <section class="hero" id="hero" style="padding-left:0;padding-right:0;padding-bottom:0" aria-label="CREAVYN introduction">
   <div class="hero-top">
+    <div class="cs-chip" id="csChip"><a href="work#clients"><i></i>2 client stores live <u>See how</u></a><button type="button" aria-label="Dismiss">×</button></div>
+    <style>.cs-chip{display:inline-flex;align-items:center;margin-bottom:12px;border:1px solid var(--line);background:var(--white);font-size:13px;line-height:1}.cs-chip[hidden]{display:none}.cs-chip a{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 4px 0 12px}.cs-chip i{width:7px;height:7px;background:var(--orange)}.cs-chip u{font-weight:600;text-underline-offset:3px}.cs-chip button{width:36px;height:36px;border:0;background:none;font-size:18px;color:var(--ink-soft);cursor:pointer}</style>
+    <script>(function(){var c=document.getElementById('csChip'),k='creavyn-chip';try{if(sessionStorage.getItem(k))c.hidden=true}catch(e){}c.addEventListener('click',function(e){if(!e.target.closest('a,button'))return;c.hidden=true;try{sessionStorage.setItem(k,'1')}catch(x){}})})();</script>
     <h1 class="hero-title">We turn ideas into <em class="ser">digital experiences.</em></h1>
   </div>
   <div class="word-wrap" aria-hidden="true"><div class="word" id="word"></div></div>
@@ -220,5 +223,37 @@
 </footer>
 
 <script src="main.js" defer></script>
+<dialog class="cs-pop" id="csPop" aria-labelledby="csPopH">
+  <button type="button" class="cs-x" aria-label="Close">×</button>
+  <div class="cs-thumbs"><img src="preview-the-chocolate-story.webp" alt="The Chocolate Story website" loading="lazy"><img src="preview-duaanddoodles.webp" alt="Dua and Doodles website" loading="lazy"></div>
+  <h2 id="csPopH">From Instagram DMs to their own online store</h2>
+  <p>See how two real brands made the move. Visit their live websites and read what a client says about working with us.</p>
+  <a class="cs-go" href="work#clients">Show me their stores</a>
+</dialog>
+<style>
+.cs-pop{margin:auto;width:min(460px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:22px;background:#F8F1E1;color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--orange);text-align:center}
+.cs-pop::backdrop{background:rgba(10,10,10,.65)}
+.cs-pop .cs-x{display:block;margin:-12px -12px 6px auto;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:28px;cursor:pointer}
+.cs-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cs-thumbs img{width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--ink)}
+.cs-pop h2{margin:18px 0 10px;font-family:var(--grot);font-size:clamp(24px,6vw,30px);line-height:1.1}
+.cs-pop p{font-size:15px;color:var(--ink-soft)}
+.cs-pop .cs-go{display:block;margin-top:20px;padding:16px;background:var(--orange);border:2px solid var(--ink);font-family:var(--grot);font-weight:700;font-size:17px}
+.cs-pop .cs-go:hover{background:var(--ink);color:var(--white)}
+</style>
+<script>
+(function(){
+var d=document.getElementById('csPop'),k='creavyn-welcome';
+try{if(localStorage.getItem(k))return}catch(e){return}
+if(!d.showModal)return;
+function show(){
+if(document.documentElement.classList.contains('intro-on'))return setTimeout(show,500);
+try{localStorage.setItem(k,'1')}catch(e){}
+d.showModal();
+}
+setTimeout(show,1500);
+d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.cs-x,.cs-go'))d.close()});
+})();
+</script>
 </body>
 </html>
